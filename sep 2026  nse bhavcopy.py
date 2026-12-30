@@ -1,9 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-# =====================================
-# SETTINGS
-# =====================================
+
 
 START_DATE = "2026-09-01"
 END_DATE = "2026-09-30"
@@ -14,9 +12,7 @@ OUTPUT_FILE = Path(
     r"D:\bhav_data\equities\NSE_Equity_Bhavcopy_September_2026.xlsx"
 )
 
-# =====================================
-# READ AND COMBINE DAILY CSV FILES
-# =====================================
+
 
 start = pd.to_datetime(START_DATE).date()
 end = pd.to_datetime(END_DATE).date()
@@ -53,9 +49,7 @@ for file in csv_files:
     except Exception as error:
         print(f"[ERROR] {file.name}: {error}")
 
-# =====================================
-# CREATE ONE EXCEL WORKBOOK
-# =====================================
+
 
 if frames:
     combined = pd.concat(frames, ignore_index=True)
