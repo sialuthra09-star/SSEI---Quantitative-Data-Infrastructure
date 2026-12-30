@@ -8,9 +8,6 @@ from dotenv import load_dotenv
 from kiteconnect import KiteConnect
 
 
-# ==========================================================
-# STEP 1: LOAD .ENV FILE
-# ==========================================================
 
 folder = Path(__file__).resolve().parent
 env_path = folder / ".env"
@@ -45,9 +42,6 @@ print("API KEY: FOUND")
 print("API SECRET: FOUND")
 
 
-# ==========================================================
-# STEP 2: INITIALISE KITE CONNECT WITH 30-SECOND TIMEOUT
-# ==========================================================
 
 kite = KiteConnect(
     api_key=API_KEY,
@@ -59,9 +53,6 @@ login_url = kite.login_url()
 print("\nKite Connect initialised successfully.")
 
 
-# ==========================================================
-# STEP 3: CALLBACK SERVER
-# ==========================================================
 
 request_token_received = None
 callback_error = None
@@ -135,9 +126,6 @@ class CallbackHandler(BaseHTTPRequestHandler):
         pass
 
 
-# ==========================================================
-# STEP 4: START LOCAL SERVER
-# ==========================================================
 
 server = HTTPServer(
     ("127.0.0.1", 8000),
@@ -148,9 +136,6 @@ print("\nLocal callback server started.")
 print("Callback URL:", REDIRECT_URL)
 
 
-# ==========================================================
-# STEP 5: OPEN ZERODHA LOGIN
-# ==========================================================
 
 print("\nOpening Zerodha login page...")
 
@@ -162,10 +147,6 @@ webbrowser.open(login_url)
 print("\nPlease log in to Zerodha in your browser.")
 print("Waiting for successful authentication...")
 
-
-# ==========================================================
-# STEP 6: WAIT FOR REQUEST TOKEN
-# ==========================================================
 
 try:
 
@@ -186,9 +167,6 @@ if callback_error:
     )
 
 
-# ==========================================================
-# STEP 7: GENERATE ACCESS TOKEN
-# ==========================================================
 
 print("\nRequest token received successfully.")
 
@@ -233,11 +211,6 @@ except Exception as e:
     print("Error:", str(e))
 
     raise
-
-
-# ==========================================================
-# STEP 8: COMPLETE
-# ==========================================================
 
 print("\nPROCESS COMPLETED.")
 
