@@ -2,17 +2,22 @@ import os
 import boto3
 from pathlib import Path
 from botocore.config import Config
+from dotenv import load_dotenv
 
-# Backblaze credentials
-KEY_ID = os.environ["B2_KEY_ID"]
-APPLICATION_KEY = os.environ["B2_APPLICATION_KEY"]
+# Backblaze credentials: read from the .env file next to this script (never printed)
+HERE = Path(__file__).resolve().parent
+load_dotenv(HERE / ".env")
+KEY_ID = os.getenv("B2_KEY_ID")
+APPLICATION_KEY = os.getenv("B2_APPLICATION_KEY")
+if not KEY_ID or not APPLICATION_KEY:
+    raise SystemExit(f"B2_KEY_ID or B2_APPLICATION_KEY not found in {HERE / '.env'}")
 
 # Backblaze details
 BUCKET = "SSEIQuantTradingStorage"
 ENDPOINT = "https://s3.eu-central-003.backblazeb2.com"
 
 # Combined Parquet file
-LOCAL_FILE = Path("ALL_NSE_STOCKS_2025_2026.parquet")
+LOCAL_FILE = HERE / "ALL_NSE_STOCKS_2025_2026.parquet"
 
 # Destination inside Backblaze
 B2_FILE = "Sia/ALL_NSE_STOCKS_2025_2026.parquet"
