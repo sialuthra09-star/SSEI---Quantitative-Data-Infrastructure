@@ -2,7 +2,7 @@
 
 Python scripts that collect daily Indian market data (NSE stocks, ETFs and indices), save it in tidy files, and upload it to cloud storage (Backblaze B2).
 
-This is a working first version of the data setup. More scripts may be added later.
+This is an early, rough version that I made for my own understanding of how market data can be extracted, saved and uploaded to cloud storage. It is not the final production pipeline
 
 ## What the scripts do, in order
 
