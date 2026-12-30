@@ -1,0 +1,15 @@
+# Keys and tokens: never commit
+.env
+access_token.txt
+
+# Downloaded and generated data
+SSEI_OUTPUT/
+SSEI_CACHE/
+*.parquet
+*.xlsx
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
