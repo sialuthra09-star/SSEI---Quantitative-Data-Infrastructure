@@ -1,6 +1,6 @@
 r"""
 SSEI simple data downloader - ONE file. Put it in the same folder as .env and access_token.txt.
-Run:   python ssei_simple.py
+Run:   python market_data_downloader.py
 Needs: pip install kiteconnect pandas pyarrow requests python-dotenv
 
 What it does:
