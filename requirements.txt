@@ -1,0 +1,7 @@
+kiteconnect
+pandas
+pyarrow
+requests
+python-dotenv
+openpyxl
+boto3
